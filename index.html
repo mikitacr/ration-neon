@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Рацион · Neon — дневник питания</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="catalog.js?v=2"></script>
+  <script defer src="model.js?v=2"></script>
+  <script defer src="store.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0Zm4 7h8M9 10V8m3 2V4m3 6V7"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h3"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8h16l-1 12H5L4 8Zm-1-4h18v4H3zm7 8h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a7 5 0 0 1 14 0v1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 5h2m4 0h2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h8m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></symbol>
+    <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M8 16a4 4 0 0 1 8 0M3 16h18M5 20h14M12 4v3M5 8l2 2m12-2-2 2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.4A8.5 8.5 0 0 1 8.6 4 8.5 8.5 0 1 0 20 15.4Z"/></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 8h12v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zm12 1h2a2 2 0 1 1 0 4h-2M3 21h16M8 3v2m4-2v2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m13 6 5 5M4 20l5-1 11-11a1.4 1.4 0 0 0 0-2l-2-2a1.4 1.4 0 0 0-2 0L5 15z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </defs></svg>
+  <aside class="sidebar">
+    <a class="brand" href="#diary"><span class="brand-icon"><svg><use href="#i-mark"/></svg></span><span>Рацион<small>Дневник питания</small></span></a>
+    <nav class="navigation" aria-label="Разделы">
+      <a href="#diary" data-page="diary"><svg><use href="#i-book"/></svg>Дневник</a>
+      <a href="#products" data-page="products"><svg><use href="#i-box"/></svg>Продукты</a>
+    </nav>
+    <a class="account-link" href="#account" data-page="account">
+      <span class="avatar"><svg><use href="#i-user"/></svg></span>
+      <span class="account-copy"><strong>Аккаунт</strong><small id="sidebar-status">Локальный режим</small></span>
+      <svg class="account-arrow"><use href="#i-right"/></svg>
+    </a>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div class="topbar-content">
+      <a class="mobile-brand" href="#diary"><span class="brand-icon"><svg><use href="#i-mark"/></svg></span>Рацион</a>
+      <span id="breadcrumb">Дневник</span>
+      <a class="session-link" href="#account"><span class="status-dot"></span><span id="topbar-status">Локальный режим</span></a>
+    </div></header>
+    <main id="view"></main>
+  </div>
+  <nav class="mobile-nav" aria-label="Разделы">
+    <a href="#diary" data-page="diary"><svg><use href="#i-book"/></svg>Дневник</a>
+    <a href="#products" data-page="products"><svg><use href="#i-box"/></svg>Продукты</a>
+    <a href="#account" data-page="account"><svg><use href="#i-user"/></svg>Аккаунт</a>
+  </nav>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div id="modal-content"></div>
+    <button class="icon-button close-modal" type="button" aria-label="Закрыть" data-action="close"><svg><use href="#i-close"/></svg></button>
+  </dialog>
+  <output id="notice" role="status" aria-live="polite"></output>
+</body>
+</html>
